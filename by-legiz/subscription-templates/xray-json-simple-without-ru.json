@@ -1,104 +1,17 @@
-{
-  "log": {
-      "loglevel": "warning"
-  },
-  "dns": {
-      "queryStrategy": "IPIfNonMatch",
-      "servers": [
-          {
-              "address": "1.1.1.1",
-              "skipFallback": false
-          }
-      ],
-      "tag": "dns_out"
-  },
-  "routing": {
-      "domainStrategy": "IPIfNonMatch",
-      "rules": [
-          {
-            "domain": [
-              "habr.com",
-              "4pda.to",
-              "4pda.ru",
-              "kemono.su",
-              "jut.su",
-              "kara.su",
-              "theins.ru",
-              "tvrain.ru",
-              "echo.msk.ru",
-              "the-village.ru",
-              "snob.ru",
-              "novayagazeta.ru",
-              "moscowtimes.ru"
-            ],
-            "outboundTag": "proxy"
-          },
-          {
-              "domain": [
-                  "geosite:private",
-                  "geosite:apple",
-                  "geosite:apple-pki",
-                  "geosite:huawei",
-                  "geosite:xiaomi",
-                  "geosite:category-android-app-download",
-                  "geosite:f-droid",
-                  "geosite:twitch",
-                  "geosite:category-ru"
-              ],
-              "outboundTag": "direct"
-          },
-          {
-              "ip": [
-                  "geoip:ru",
-                  "geoip:private"
-              ],
-              "outboundTag": "direct"
-          }
-      ]
-  },
-  "policy": {
-      "system": {
-          "statsOutboundDownlink": true,
-          "statsOutboundUplink": true
-      }
-  },
-  "inbounds": [
-      {
-          "port": 10808,
-          "protocol": "socks",
-          "settings": {
-              "auth": "noauth",
-              "udp": true,
-              "userLevel": 8
-          },
-          "sniffing": {
-              "destOverride": [
-                  "http",
-                  "tls",
-                  "fakedns"
-              ],
-              "enabled": true
-          },
-          "tag": "socks"
-      },
-      {
-          "port": 10809,
-          "protocol": "http",
-          "settings": {
-              "userLevel": 8
-          },
-          "tag": "http"
-      }
-  ],
-  "outbounds": [
-      {
-          "tag": "direct",
-          "protocol": "freedom"
-      },
-      {
-          "tag": "block",
-          "protocol": "blackhole"
-      }
-  ],
-  "stats": {}
-}
+
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+  <head>
+    <title>503 Backend.max_conn reached</title>
+  </head>
+  <body>
+    <h1>Error 503 Backend.max_conn reached</h1>
+    <p>Backend.max_conn reached</p>
+    <h3>Error 54113</h3>
+    <p>Details: cache-hhr-khhr2060047-HHR 1798172684 759407813</p>
+    <hr>
+    <p>Varnish cache server</p>
+  </body>
+</html>
